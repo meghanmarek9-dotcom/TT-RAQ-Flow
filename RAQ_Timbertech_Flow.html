@@ -662,6 +662,11 @@
   .screen.active {
     animation: fadeUp 0.3s ease;
   }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -945,58 +950,82 @@
   <!-- ===================== SUCCESS PAGE ===================== -->
   <div class="screen" id="screen-success">
 
-    <div class="success-header card">
+    <!-- HERO CONFIRMATION -->
+    <div class="success-header card" style="text-align:center; padding: 44px 40px 36px;">
       <div class="success-check">✓</div>
-      <h1>You're all set, <span id="success-name">there</span>!</h1>
-      <p>Your request has been submitted. We've matched you with <strong>5 top-rated contractors</strong> in your area who specialize in your project type. Expect outreach soon.</p>
+      <h1>Request submitted, <span id="success-name">there</span>!</h1>
+      <p style="margin-bottom:20px;">We've received your project request and are matching you with <strong>top TimberTech-certified contractors</strong> in your area. Here's exactly what happens next.</p>
+
+      <!-- PENDING STATE BADGE -->
+      <div style="display:inline-flex; align-items:center; gap:8px; background:#fefce8; border:1px solid #fde68a; border-radius:99px; padding:8px 18px; font-size:13px; color:#92400e; font-weight:600;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block;animation:pulse 1.5s infinite;"></span>
+        Matching in progress — contractors are reviewing your request
+      </div>
     </div>
 
     <div class="card">
+
       <!-- EMAIL NOTICE -->
       <div class="email-notice">
         <div class="email-notice-icon">📧</div>
         <div class="email-notice-text">
           <strong>Confirmation sent to <span id="success-email">your email</span></strong><br>
-          Your matched contractor contacts and next steps have been emailed to you. Check your inbox (and spam folder, just in case).
+          Once a contractor accepts your project, you'll receive a second email with their full profile, contact details, Google reviews, and a link to their TimberTech.com listing — so you're never left wondering who's reaching out.
         </div>
       </div>
 
-      <!-- MATCHED CONTRACTORS -->
-      <div class="section-heading"><span class="section-heading-icon">🤝</span> Your 5 Matched Contractors</div>
-      <div class="contractor-list" id="contractor-list">
+      <!-- HOW THE MATCHING WORKS -->
+      <div class="section-heading"><span class="section-heading-icon">🔍</span> How We Match You</div>
+      <div class="expectations-card" style="margin-bottom:28px;">
+        <p style="font-size:14px; color:#374151; line-height:1.7; margin-bottom:16px;">
+          We've shared your project details with up to <strong>5 of our top TimberTech-certified contractors</strong> near <span id="success-city">your area</span>. These pros are selected based on your project type, location, and availability — not just proximity. Each contractor is independently licensed, insured, and trained on TimberTech products.
+        </p>
+        <p style="font-size:14px; color:#374151; line-height:1.7;">
+          <strong>You'll only hear from contractors who have actively accepted your job</strong> — we don't send your contact information to contractors who haven't reviewed and confirmed interest in your specific project.
+        </p>
+      </div>
+
+      <div class="contractor-list" id="contractor-list" style="display:none">
         <!-- JS-generated -->
       </div>
 
-      <!-- EXPECTATIONS -->
-      <div class="section-heading" style="margin-top: 32px;"><span class="section-heading-icon">📋</span> What to Expect Next</div>
+      <!-- WHAT HAPPENS NEXT -->
+      <div class="section-heading" style="margin-top: 32px;"><span class="section-heading-icon">📋</span> What to Expect</div>
       <div class="expectations-card">
         <div class="expect-list">
           <div class="expect-item">
             <div class="expect-num">1</div>
             <div>
-              <div class="expect-content-title">Contractors review your request</div>
-              <div class="expect-content-sub">Your project details and photos are shared with matched contractors. They review and confirm interest within 1–2 business days.</div>
+              <div class="expect-content-title">Contractors review your project</div>
+              <div class="expect-content-sub">Your request — including project type, details, timing, and any photos — is shared with matched contractors. They review and indicate interest within 1–2 business days.</div>
             </div>
           </div>
           <div class="expect-item">
             <div class="expect-num">2</div>
             <div>
-              <div class="expect-content-title">Expect a call or message soon</div>
-              <div class="expect-content-sub">Each contractor will reach out via your preferred contact method to schedule a consultation or site visit.</div>
+              <div class="expect-content-title">You'll get an email when a contractor accepts</div>
+              <div class="expect-content-sub">Once a contractor confirms they want your job, we'll email you their full profile: name, company, phone, ratings, Google reviews, TimberTech.com profile link, and certifications. No guessing who's calling.</div>
             </div>
           </div>
           <div class="expect-item">
             <div class="expect-num">3</div>
             <div>
-              <div class="expect-content-title">Compare quotes and choose your fit</div>
-              <div class="expect-content-sub">Get quotes from multiple pros, ask questions, and pick the contractor who is the best fit for your project and budget.</div>
+              <div class="expect-content-title">The contractor reaches out directly</div>
+              <div class="expect-content-sub">They'll contact you via your preferred method — <span id="success-contact">your preferred contact method</span> — to schedule a free consultation or site visit at a time that works for you.</div>
             </div>
           </div>
           <div class="expect-item">
             <div class="expect-num">4</div>
             <div>
-              <div class="expect-content-title">TimberTech backs your project</div>
-              <div class="expect-content-sub">All matched contractors are TimberTech-certified and trained on our materials, so you can expect quality installations and product warranties.</div>
+              <div class="expect-content-title">Compare, choose, and build with confidence</div>
+              <div class="expect-content-sub">You may hear from more than one contractor — that's a good thing. Compare quotes, ask questions, and choose the pro who's the right fit. There's no obligation and no pressure.</div>
+            </div>
+          </div>
+          <div class="expect-item">
+            <div class="expect-num">5</div>
+            <div>
+              <div class="expect-content-title">Your project is backed by TimberTech</div>
+              <div class="expect-content-sub">Every matched contractor is TimberTech-certified and trained on our materials. Your installation is covered by TimberTech product warranties, giving you peace of mind from day one.</div>
             </div>
           </div>
         </div>
@@ -1004,41 +1033,42 @@
 
       <!-- HOW TO PREPARE -->
       <div class="section-heading" style="margin-top: 32px;"><span class="section-heading-icon">📐</span> How to Prepare for Your Consultation</div>
+      <p style="font-size:13px; color:#6b7280; margin-bottom:16px; margin-top:-8px;">A little prep goes a long way. Here's what to have ready before your contractor calls.</p>
       <div class="prep-grid">
         <div class="prep-item">
           <div class="prep-icon">📏</div>
           <div>
             <div class="prep-title">Know your space dimensions</div>
-            <div class="prep-sub">Rough measurements of your deck or project area help contractors provide faster, more accurate quotes.</div>
+            <div class="prep-sub">Rough measurements of your project area help contractors give you faster, more accurate quotes.</div>
           </div>
         </div>
         <div class="prep-item">
           <div class="prep-icon">🎨</div>
           <div>
             <div class="prep-title">Gather style inspiration</div>
-            <div class="prep-sub">Save photos of decks or finishes you love — share them with your contractor during the consultation.</div>
+            <div class="prep-sub">Save photos of decks or finishes you love to share during your consultation — or browse TimberTech.com first.</div>
           </div>
         </div>
         <div class="prep-item">
           <div class="prep-icon">💵</div>
           <div>
             <div class="prep-title">Have a budget range in mind</div>
-            <div class="prep-sub">Even a rough budget range helps contractors tailor recommendations to what makes sense for you.</div>
+            <div class="prep-sub">Even a rough range helps your contractor tailor their recommendations and materials to what works for you.</div>
           </div>
         </div>
         <div class="prep-item">
           <div class="prep-icon">🏗️</div>
           <div>
-            <div class="prep-title">Know your HOA or permit needs</div>
-            <div class="prep-sub">Some areas require permits or HOA approval. Your contractor can guide you through the process.</div>
+            <div class="prep-title">Check HOA or permit requirements</div>
+            <div class="prep-sub">Some areas require permits or HOA approval before construction. Your contractor can help guide you through the process.</div>
           </div>
         </div>
       </div>
 
       <!-- FOOTER CTA -->
       <div class="success-footer">
-        <h3>Want to explore TimberTech products?</h3>
-        <p>Browse decking collections, colors, and accessories before your consultation.</p>
+        <h3>Explore TimberTech products while you wait</h3>
+        <p>Browse decking collections, colors, railing options, and accessories — and come to your consultation with ideas already in mind.</p>
         <button class="btn-start-over" onclick="restart()">Start a New Request</button>
       </div>
     </div>
@@ -1246,6 +1276,10 @@
     const name = state.fname || 'there';
     document.getElementById('success-name').textContent = name;
     document.getElementById('success-email').textContent = state.email || 'your email';
+    const cityEl = document.getElementById('success-city');
+    if (cityEl) cityEl.textContent = state.city || 'your area';
+    const contactEl = document.getElementById('success-contact');
+    if (contactEl) contactEl.textContent = state.contactMethod || 'your preferred contact method';
 
     const list = document.getElementById('contractor-list');
     list.innerHTML = '';
@@ -1254,6 +1288,9 @@
       const card = document.createElement('div');
       card.className = 'contractor-card';
       card.style.animationDelay = (i * 0.08) + 's';
+      const badgeHtml = i === 0
+        ? `<div class="match-badge">&#10003; Accepted</div>`
+        : `<div class="match-badge" style="background:#fefce8;color:#92400e;border-color:#fde68a;">&#8987; Reviewing</div>`;
       card.innerHTML = `
         <div class="contractor-avatar">${c.initials}</div>
         <div class="contractor-info">
@@ -1261,17 +1298,17 @@
           <div class="contractor-meta">
             <span class="star-rating">${stars(c.rating)}</span>
             <span class="rating-count">${c.rating} (${c.reviews} reviews)</span>
-            <span>📍 ${c.location} · ${c.distance} away</span>
+            <span>&#128205; ${c.location} &middot; ${c.distance} away</span>
           </div>
           <div class="contractor-tags">
             ${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}
           </div>
           <div class="contractor-actions">
-            <button class="btn-profile" onclick="viewProfile('${c.name}')">View Profile</button>
-            <button class="btn-download" onclick="downloadContact('${c.name}', '${c.location}')">⬇ Download Contact</button>
+            <button class="btn-profile" onclick="viewProfile('${c.name}')">View Profile on TimberTech.com</button>
+            <button class="btn-download" onclick="downloadContact('${c.name}', '${c.location}')">&#8595; Download Contact</button>
           </div>
         </div>
-        <div class="match-badge">✓ Matched</div>
+        ${badgeHtml}
       `;
       list.appendChild(card);
     });
